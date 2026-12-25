@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Un regalo para Dani</title>
+<title>Un regalito</title>
 <meta name="claude:search" content="Regalo navideño interactivo en tres pantallas: saludo de Papá Noel, un paquete cerrado bajo focos misteriosos que se abre al tocarlo y un vale con forma de entrada de cine. Quien lo recibe elige streaming, curso, IA o suscripción y envía su petición por WhatsApp. Rojo, verde pino y nieve. También: cupón regalo, tarjeta de Navidad, vale regalo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Lilita+One&display=swap">
 <style>
@@ -42,7 +42,7 @@ button:hover{filter:brightness(1.07)}
 <section class="screen" id="s1">
   <div class="say">
     <h1 tabindex="-1"><span>Ese Dani!!</span> me mola tu buen rollo del 2026 y por eso tengo algo especial para ti</h1>
-    <button id="go">A ver qué es</button>
+    <button id="go">¡Qué nervios! Sigue</button>
   </div>
   <svg viewBox="0 0 440 460" role="img" aria-label="Papá Noel con gafas de cine en 3D">
     <circle cx="220" cy="250" r="205" fill="#ffe9c9"/>
@@ -147,7 +147,7 @@ button:hover{filter:brightness(1.07)}
     <input id="want" maxlength="60" autocomplete="off" placeholder="Lo que más te apetezca">
     <p id="msg"></p>
     <div class="end"><a id="wa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#fff"/><path d="M7 8.5h10M7 12.5h6" stroke="#128c4a" stroke-width="2" stroke-linecap="round"/></svg>Enviar petición por WhatsApp</a><button class="quiet" id="copy">Copiar texto</button><button class="quiet" id="again">Volver a envolver</button></div>
-    <p id="ok" role="status">Se abre WhatsApp con el mensaje escrito. Elige al ayudante de Papá Noel que te ha pasado esto y dale a enviar.</p>
+    <p id="ok" role="status">Elige a tu ayudante de Papá Noel preferido y envíaselo.</p>
   </div>
 </div></section>
 
@@ -186,7 +186,7 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <script>
 {
 const $=i=>document.getElementById(i);
-const ideas=['SkyShowtime','Udemy','Claude','Filmin','MUBI','Domestika','ChatGPT','YouTube Premium'];
+const ideas=['SkyShowtime','Udemy','Claude','Filmin','MUBI','ChatGPT','YouTube Premium'];
 const clues=['No es un jersey con renos.','Dura bastante más que el turrón.','El final lo escribes tú.','Ya no hay más pistas. Ábrelo.'];
 let s={step:1,want:''},c=0,busy=false;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -200,7 +200,7 @@ function draw(){
 function text(){
  const w=s.want.trim();
  $('pick').textContent=w||'Elección pendiente';
- $('msg').textContent=w?`Querido Papá Noel: canjeo mi vale de 2027. Elijo: ${w}. Firmado, Dani.`:'Querido Papá Noel: canjeo mi vale de 2027. Firmado, Dani.';
+ $('msg').textContent=`Querido Papá Noel, soy Dani y ya lo tengo superclaro. Canjeo mi vale por ${w||'...'}. Muchas gracias, Dani.`.replace('....','...');
  for(const b of $('ideas').children)b.setAttribute('aria-pressed',b.dataset.w===w);
  $('wa').href='https://wa.me/?text='+encodeURIComponent($('msg').textContent)}
 $('go').onclick=()=>show(2);
