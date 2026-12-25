@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un regalo para Dani</title>
+<meta name="claude:search" content="Regalo navideño interactivo en tres pantallas: saludo de Papá Noel, un paquete cerrado bajo focos misteriosos que se abre al tocarlo y un vale con forma de entrada de cine. Quien lo recibe elige streaming, curso, IA o suscripción y envía su petición por WhatsApp. Rojo, verde pino y nieve. También: cupón regalo, tarjeta de Navidad, vale regalo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light;--red:#b5121b;--deep:#7d0a12;--pine:#0e3b2e;--night:#08271e;--dark:#07080f;--snow:#fff8ef;--ink:#2a0d0f;--gold:#ffc83d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--snow);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background .6s}
+body[data-step="2"]{background:var(--dark)}
+body[data-step="3"]{background:var(--pine)}
+h1,h2{font:400 clamp(34px,6vw,52px)/1.05 "Lilita One",Figtree,sans-serif;margin:0;text-wrap:balance;outline:0}
+p{margin:0}
+button{font:800 17px/1.2 Figtree,sans-serif;min-height:48px;padding:12px 24px;border:0;border-radius:99px;background:var(--gold);color:var(--ink);cursor:pointer}
+button:hover{filter:brightness(1.07)}
+:focus-visible{outline:3px solid var(--snow);outline-offset:3px}
+.quiet{background:none;color:var(--snow);box-shadow:inset 0 0 0 2px #fff8ef99}
+.screen{position:relative;min-height:100%;overflow:hidden}
+.screen[hidden]{display:none!important}
+.say,#s2 header,#s2 footer,#s3>div{position:relative;z-index:6}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+#snow i.c{border-radius:2px;opacity:1;animation:fall 3.2s ease-in forwards}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(500deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#snow i.c{display:none}}
+</style>
+</head>
+<body data-step="1">
+<div id="snow" aria-hidden="true"></div>
+
+<style>
+#s1{display:grid;grid-template-columns:1fr 1.1fr;align-items:end}
+#s1 .say{align-self:center;padding:32px 0 48px max(6vw,20px);display:grid;gap:26px;justify-items:start}
+#s1 h1{font-size:clamp(28px,4.4vw,44px);line-height:1.12}#s1 h1 span{display:block;font-size:1.6em;line-height:1.05;margin-bottom:.15em}
+#s1 svg{display:block;width:100%;max-height:100vh;align-self:end}
+@media(max-width:640px){#s1{grid-template-columns:1fr;grid-template-rows:auto 1fr}#s1 .say{padding:40px 20px 8px}#s1 svg{max-height:56vh}}
+</style>
+<section class="screen" id="s1">
+  <div class="say">
+    <h1 tabindex="-1"><span>Ese Dani!!</span> me mola tu buen rollo del 2026 y por eso tengo algo especial para ti</h1>
+    <button id="go">A ver qué es</button>
+  </div>
+  <svg viewBox="0 0 440 460" role="img" aria-label="Papá Noel con gafas de cine en 3D">
+    <circle cx="220" cy="250" r="205" fill="#ffe9c9"/>
+    <path d="M30 460c4-92 70-130 190-130s186 38 190 130z" fill="#d3202b"/>
+    <path d="M300 344c70 18 106 56 110 116h-70c0-50-10-86-40-116z" fill="#9c0f18"/>
+    <path d="M110 180C112 78 190 34 262 44c62 8 104 54 112 122l-34 8c-10-34-26-50-46-56 24 24 36 46 38 66z" fill="#d3202b"/>
+    <path d="M262 44c62 8 104 54 112 122l-34 8c-10-34-26-50-46-56-4-30-14-54-32-74z" fill="#9c0f18"/>
+    <circle cx="358" cy="184" r="27" fill="#fff8ef"/><path d="M372 161a27 27 0 0 1-26 47 32 32 0 0 0 26-47z" fill="#e8d6c0"/>
+    <path d="M122 190h196v66c0 60-40 92-98 92s-98-32-98-92z" fill="#f6b48f"/>
+    <path d="M100 232c-14 128 44 202 120 202s134-74 120-202c-14 34-36 46-62 40-20-5-38-8-58-8s-38 3-58 8c-26 6-48-6-62-40z" fill="#fff8ef"/>
+    <path d="M340 232c14 128-44 202-120 202 70-22 104-84 104-172 8-6 13-16 16-30z" fill="#e8d6c0"/>
+    <path d="M192 318q28 26 56 0-6 34-28 34t-28-34z" fill="#7d0a12"/>
+    <path d="M220 284c-24-20-62-14-78 18 28 14 60 10 78-8 18 18 50 22 78 8-16-32-54-38-78-18z" fill="#fff"/>
+    <rect x="96" y="158" width="248" height="42" rx="21" fill="#fff8ef"/><path d="M118 200h205a21 21 0 0 0 14-34q-40 24-219 34z" fill="#e8d6c0"/>
+    <path d="M116 212h208v14l-14 4-6 34h-62l-14-24h-16l-14 24h-62l-6-34-14-4z" fill="#fff"/>
+    <path d="M144 222h58l-10 32h-42z" fill="#e0232e"/><path d="M238 222h58l-6 32h-42z" fill="#17b5d8"/>
+    <path d="M152 226h16l-10 24h-4zM246 226h16l-8 24h-3z" fill="#fff" opacity=".45"/>
+    <ellipse cx="220" cy="276" rx="21" ry="17" fill="#e98a68"/><ellipse cx="213" cy="270" rx="7" ry="4" fill="#ffd3b8"/>
+  </svg>
+</section>
+
+<style>
+#s2{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center;padding:32px 20px 28px;gap:10px;background:radial-gradient(ellipse 60% 22% at 50% 82%,#3a3552 0,#07080f00 100%),var(--dark)}
+.foco{position:absolute;top:-6%;left:50%;width:min(520px,95vw);height:112%;margin-left:calc(min(520px,95vw)/-2);transform-origin:50% 0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);background:linear-gradient(#fff3c9b0,#fff3c930 60%,#fff3c900);animation:foco 7s ease-in-out infinite alternate;pointer-events:none}
+.foco.a{left:8%;--f:-34deg;--t:4deg}.foco.b{left:92%;--f:34deg;--t:-6deg;animation-duration:9s;background:linear-gradient(#b9d4ffa0,#b9d4ff28 60%,#b9d4ff00)}.foco.m{--f:-3deg;--t:3deg;animation-duration:5s;opacity:.65}
+.foco{transform:rotate(var(--f))}@keyframes foco{from{transform:rotate(var(--f))}to{transform:rotate(var(--t))}}
+#s2 header{display:grid;gap:8px}
+#box{position:relative;z-index:1;background:none;padding:0;border-radius:24px;width:min(400px,86vw,60vh);align-self:center}
+#box:hover{filter:none}
+#box svg{display:block;width:100%;overflow:visible}
+#pack{transform-origin:200px 380px;animation:shake 2.6s infinite}
+#lid{transition:transform .9s cubic-bezier(.2,.8,.3,1),opacity .9s;transform-origin:200px 170px}
+#beam{opacity:0;transition:opacity .5s}
+.open #lid{transform:translate(90px,-190px) rotate(38deg);opacity:0}
+.open #beam{opacity:1}.open #pack{animation:none}
+@keyframes shake{0%,72%,100%{transform:none}76%,88%{transform:rotate(-3deg)}82%,94%{transform:rotate(3deg)}}
+#s2 footer{display:grid;gap:12px;justify-items:center}
+#clue{min-height:26px;font-weight:600}
+</style>
+<section class="screen" id="s2" hidden>
+  <i class="foco a"></i><i class="foco b"></i><i class="foco m"></i>
+  <header><h2 tabindex="-1">misteriooooo</h2><p>Toca el regalo para abrirlo. No vale agitarlo.</p></header>
+  <button id="box" aria-label="Abrir el regalo">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs>
+      <ellipse cx="200" cy="384" rx="170" ry="14" fill="#000"/>
+      <g id="pack">
+        <path id="beam" d="M80 180L-10-90h420L320 180z" fill="url(#lg)"/>
+        <path d="M72 180h256v190a10 10 0 0 1-10 10H82a10 10 0 0 1-10-10z" fill="#d3202b"/>
+        <path d="M262 180h66v190a10 10 0 0 1-10 10h-56z" fill="#9c0f18"/>
+        <path d="M176 180h48v200h-48z" fill="#ffc83d"/><path d="M212 180h12v200h-12z" fill="#d99a14"/>
+        <path d="M72 180h256v14H72z" fill="#5e070d" opacity=".55"/>
+        <g id="lid">
+          <rect x="56" y="132" width="288" height="52" rx="8" fill="#e63540"/><path d="M270 132h66a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8h-66z" fill="#b5121b"/>
+          <path d="M174 132h52v52h-52z" fill="#ffc83d"/>
+          <path d="M198 126C150 30 78 44 88 92c6 30 60 40 110 34z" fill="#ffc83d"/><path d="M182 116c-24-40-62-46-64-26-2 16 30 26 64 26z" fill="#b97c08"/>
+          <path d="M202 126c48-96 120-82 110-34-6 30-60 40-110 34z" fill="#eeb02a"/><path d="M218 116c24-40 62-46 64-26 2 16-30 26-64 26z" fill="#a66d04"/>
+          <rect x="180" y="100" width="40" height="36" rx="12" fill="#ffd970"/>
+        </g>
+        <g transform="rotate(-8 124 280)"><path d="M84 236h60l18 18v70H84z" fill="#fff8ef"/><circle cx="146" cy="252" r="4" fill="#9c0f18"/><text x="120" y="308" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="60" fill="#0e3b2e">?</text></g>
+      </g>
+    </svg>
+  </button>
+  <footer><p id="clue" aria-live="polite"></p><button class="quiet" id="hint">Dame una pista</button></footer>
+</section>
+
+<style>
+#s3{padding:clamp(28px,5vw,56px) max(4vw,16px) 40px}
+#s3>div{max-width:920px;margin:auto;display:grid;gap:26px}
+#ticket{display:grid;grid-template-columns:1fr 210px;color:var(--ink);filter:drop-shadow(0 14px 0 #06201866)}
+#main,#stub{padding:clamp(22px,4vw,40px);background:var(--snow)}
+#main{display:grid;gap:14px;align-content:center;border-radius:18px 0 0 18px;-webkit-mask:radial-gradient(circle 14px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 14px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 14px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 14px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+#main h2{color:var(--red)}
+#stub{background:var(--gold);border-left:3px dashed #7d0a12;border-radius:0 18px 18px 0;display:grid;align-content:center;gap:6px;text-align:center}
+#stub b{font:400 62px/1 "Lilita One",sans-serif;color:var(--deep)}
+#pick{font-weight:800;color:var(--deep);overflow-wrap:anywhere}
+#ask{display:grid;gap:14px}
+#ask h3{font:400 26px/1.1 "Lilita One",sans-serif;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+#ideas button{color:var(--snow);font-weight:600;font-size:16px;min-height:44px;padding:8px 16px;background:none;box-shadow:inset 0 0 0 2px #5c9a84}
+#ideas button[aria-pressed=true]{background:var(--snow);color:var(--pine);box-shadow:none}
+#wa{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:99px;background:#25d366;color:#062b16;font-weight:800;text-decoration:none}
+#wa:hover{filter:brightness(1.07)}#wa svg{width:26px;height:26px;flex:none}
+#want{width:100%;font:600 17px Figtree,sans-serif;min-height:50px;padding:10px 16px;border:0;border-radius:12px;background:var(--snow);color:var(--ink)}
+#want::placeholder{color:#7a5c5d}
+#msg{padding:16px 18px;border-radius:12px;background:var(--night);user-select:all;overflow-wrap:anywhere}
+#s3 .end{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(max-width:640px){#ticket{grid-template-columns:1fr}#main{border-radius:18px 18px 0 0;-webkit-mask:none;mask:none}#stub{border-left:0;border-top:3px dashed #7d0a12;border-radius:0 0 18px 18px;padding:18px}}
+</style>
+<section class="screen" id="s3" hidden><div>
+  <div id="ticket">
+    <div id="main">
+      <h2 tabindex="-1">Tú eliges, Papá Noel regala</h2>
+      <p>Dani, este 2027 Papá Noel te regala el streaming, el curso, la IA o la suscripción que elijas, para que lo disfrutes durante varios meses.</p>
+    </div>
+    <div id="stub"><span>Vale para</span><b>Dani</b><strong>2027</strong><span id="pick">Elección pendiente</span></div>
+  </div>
+  <div id="ask">
+    <h3>Algunas ideas</h3>
+    <div class="row" id="ideas" aria-label="Ideas"></div>
+    <label for="want">Escribe el tuyo o toca una idea</label>
+    <input id="want" maxlength="60" autocomplete="off" placeholder="Lo que más te apetezca">
+    <p id="msg"></p>
+    <div class="end"><a id="wa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#fff"/><path d="M7 8.5h10M7 12.5h6" stroke="#128c4a" stroke-width="2" stroke-linecap="round"/></svg>Enviar petición por WhatsApp</a><button class="quiet" id="copy">Copiar texto</button><button class="quiet" id="again">Volver a envolver</button></div>
+    <p id="ok" role="status">Se abre WhatsApp con el mensaje escrito. Elige al ayudante de Papá Noel que te ha pasado esto y dale a enviar.</p>
+  </div>
+</div></section>
+
+<style>
+.screen{min-height:100svh}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#s2 header p,#ok{text-wrap:balance}
+@media(max-width:640px){
+#s1{height:100svh;min-height:540px;grid-template-rows:1fr auto}
+#s1 .say{align-self:center;padding:24px 22px 12px;gap:20px;justify-items:stretch}
+#s1 h1{font-size:clamp(25px,7.4vw,32px)}
+#s1 svg{width:100%;height:min(56svh,106vw);max-height:none}
+#go{min-height:54px;font-size:18px}
+#s2{padding:max(28px,env(safe-area-inset-top)) 18px 26px}
+#s2 h2{font-size:clamp(40px,12.5vw,52px)}
+#box{width:min(82vw,50svh)}
+#hint{min-width:220px;min-height:52px}
+#s3{padding:18px 16px 28px}
+#s3>div{gap:20px}
+#main{padding:22px 20px;gap:10px}
+#main h2{font-size:clamp(30px,8.6vw,38px)}
+#main p{font-size:16px}
+#stub{grid-template-columns:auto 1fr;grid-template-areas:"a c" "b d";align-items:center;gap:0 16px;padding:14px 20px;text-align:left}
+#stub span:first-child{grid-area:a}#stub b{grid-area:b;font-size:46px}#stub strong{grid-area:c;text-align:right}#pick{grid-area:d;text-align:right;line-height:1.2}
+#ideas{gap:8px}#ideas button{padding:8px 14px}
+#s3 .end{gap:10px}#wa{width:100%;justify-content:center;min-height:56px;padding:12px 14px}
+#s3 .end button{flex:1 1 0;padding:12px 10px;font-size:16px}
+#ok{font-size:15px;text-align:center}
+}
+@media(max-height:480px) and (min-width:641px){
+#s1 .say{padding-block:16px;gap:14px}#s1 h1{font-size:24px}#s1 svg{height:100svh}
+#s2{padding:12px 20px;gap:4px;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr;align-items:center}
+#s2 h2{font-size:32px}#box{width:min(74svh,40vw)}
+}
+</style>
+<script>
+{
+const $=i=>document.getElementById(i);
+const ideas=['SkyShowtime','Udemy','Claude','Filmin','MUBI','Domestika','ChatGPT','YouTube Premium'];
+const clues=['No es un jersey con renos.','Dura bastante más que el turrón.','El final lo escribes tú.','Ya no hay más pistas. Ábrelo.'];
+let s={step:1,want:''},c=0,busy=false;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const flake=(cls,css)=>{const i=document.createElement('i');i.className=cls;i.style.cssText=css;$('snow').append(i);return i};
+if(!calm)for(let n=0;n<32;n++){const z=4+Math.random()*7;flake('',`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*16}s`)}
+function confetti(){if(calm)return;const col=['#ffc83d','#e63540','#fff8ef','#17b5d8'];for(let n=0;n<60;n++){const f=flake('c',`left:${Math.random()*100}%;width:9px;height:15px;background:${col[n%4]};animation-delay:${Math.random()*.9}s`);setTimeout(()=>f.remove(),4500)}}
+function show(n,focus=true){s.step=n;document.body.dataset.step=n;for(const i of[1,2,3])$('s'+i).hidden=i!==n;scrollTo(0,0);if(focus)$('s'+n).querySelector('h1,h2').focus({preventScroll:true})}
+function draw(){
+ $('ideas').innerHTML=ideas.map(k=>`<button data-w="${k}">${k}</button>`).join('');
+ text()}
+function text(){
+ const w=s.want.trim();
+ $('pick').textContent=w||'Elección pendiente';
+ $('msg').textContent=w?`Querido Papá Noel: canjeo mi vale de 2027. Elijo: ${w}. Firmado, Dani.`:'Querido Papá Noel: canjeo mi vale de 2027. Firmado, Dani.';
+ for(const b of $('ideas').children)b.setAttribute('aria-pressed',b.dataset.w===w);
+ $('wa').href='https://wa.me/?text='+encodeURIComponent($('msg').textContent)}
+$('go').onclick=()=>show(2);
+$('hint').onclick=()=>{$('clue').textContent=clues[Math.min(c++,3)]};
+$('box').onclick=()=>{if(busy)return;busy=true;$('box').classList.add('open');setTimeout(()=>{show(3);confetti();$('box').classList.remove('open');busy=false},calm?0:1100)};
+$('ideas').onclick=e=>{const w=e.target.dataset.w;if(w){s.want=$('want').value=w;text()}};
+$('want').oninput=e=>{s.want=e.target.value;text()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('ok').textContent='Copiada. Ahora pégasela al ayudante de Papá Noel.'}
+ catch{getSelection().selectAllChildren($('msg'));$('ok').textContent='No se ha podido copiar sola: el texto está seleccionado, cópialo a mano.'}};
+$('again').onclick=()=>{c=0;$('clue').textContent='';show(1)};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>s);
+const start=d=>{if(d?.step)s={...s,...d};$('want').value=s.want;draw();show(s.step,false)};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
